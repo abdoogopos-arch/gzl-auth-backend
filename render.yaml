@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: gzl-auth-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: CORS_ORIGIN
+        value: https://gzl-pos-mobil.onrender.com
+      - key: JWT_EXPIRY
+        value: 8h
+      - key: LOG_LEVEL
+        value: info
+      # These MUST be set in Render dashboard (Settings > Environment):
+      # - MONGODB_URI: mongodb+srv://user:pass@cluster...
+      # - JWT_SECRET: [32+ random characters]
+      # - JWT_REFRESH_SECRET: [32+ random characters]
